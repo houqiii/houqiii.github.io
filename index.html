@@ -165,12 +165,16 @@
 
   /* News, publications and talks */
   .heading { padding: 16px 20px; border-bottom: 1px solid var(--line); }
-  .news-group { display: grid; grid-template-columns: 54px 1fr; margin: 0 20px; padding: 10px 0; }
+  .news-group { display: grid; grid-template-columns: 54px 1fr; margin: 0 20px; padding: 14px 0; }
   .news-group + .news-group { border-top: 1px solid var(--line); }
   .news-group h3 { font-size: 1rem; font-weight: 400; color: var(--muted); line-height: 1.5; }
   .news-group ul { list-style: none; }
-  .news-group li { display: flex; gap: 12px; }
-  .news-group li + li { margin-top: 5px; }
+  .news-group li { display: flex; gap: 12px; position: relative; padding-left: 16px; }
+  .news-group li::before {
+    content: ""; position: absolute; left: 0; top: .75em; transform: translateY(-50%);
+    width: 5px; height: 5px; border-radius: 50%; background: var(--link);
+  }
+  .news-group li + li { margin-top: 10px; }
   .pub {
     display: grid; grid-template-columns: 21% minmax(0, 1fr); align-items: center; gap: 20px;
     padding: 17px 20px; border-bottom: 1px solid var(--line); font-size: .9rem; text-wrap: pretty;
@@ -270,7 +274,7 @@
     .heading, .talk, .pub { padding: 16px; }
     .news-group { display: block; margin: 0 16px; }
     .news-group h3 { font-weight: bold; margin-bottom: 6px; }
-    .news-group li + li { margin-top: 10px; }
+    .news-group li + li { margin-top: 14px; }
     .actions { gap: 0 14px; }
     .actions .act { padding: 6px 0; }
     .pub-title { line-height: 1.3; }

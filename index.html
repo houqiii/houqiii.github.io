@@ -7,8 +7,8 @@
 <meta name="description" content="Zhaomeng Zhou is a Ph.D. student at USTC working on reliable LLM agents, IoT-Brain, semantic-spatial sensor scheduling, and agent security." />
 <meta name="author" content="Zhaomeng Zhou" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f8f9fa" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#161a1e" media="(prefers-color-scheme: dark)" />
 <meta property="og:type" content="profile" />
 <meta property="og:title" content="Zhaomeng Zhou" />
 <meta property="og:description" content="Ph.D. student at USTC. Reliable intent realization for agents in the physical world." />
@@ -19,7 +19,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
 
 <script>
   /* Apply the stored theme before first paint to avoid a flash. */
@@ -28,7 +28,8 @@
     root.classList.add("js");
     try {
       var t = localStorage.getItem("theme");
-      if (t === "light" || t === "dark") root.setAttribute("data-theme", t);
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      root.setAttribute("data-theme", t);
     } catch (e) {}
   })();
 </script>
@@ -71,214 +72,156 @@
 </script>
 
 <style>
-  /* ============ Tokens ============ */
   :root {
-    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", "Noto Sans", sans-serif;
-    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
-    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-
-    --bg: #fbfbfd;
-    --surface: #ffffff;
-    --surface-2: #f5f5f7;
-    --surface-3: #e8e8ed;
-    --ink: #1d1d1f;
-    --ink-2: #424245;
-    --muted: #6e6e73;
-    --faint: #86868b;
-    --line: #d2d2d7;
-    --line-soft: #e8e8ed;
-    --link: #0066cc;
-    --focus: #0071e3;
-    --nav-bg: rgba(251,251,253,.78);
-    --pop-bg: rgba(255,255,255,.94);
-    --scrim: rgba(0,0,0,.28);
-    --shadow-1: 0 1px 2px rgba(0,0,0,.04);
-    --shadow-2: 0 2px 6px rgba(0,0,0,.04), 0 14px 36px rgba(0,0,0,.08);
-    --shadow-pop: 0 4px 12px rgba(0,0,0,.06), 0 28px 64px rgba(0,0,0,.16);
-
-    --max: 980px;
-    --nav-h: 52px;
-    --radius: 18px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #000000;
-      --surface: #161617;
-      --surface-2: #1d1d1f;
-      --surface-3: #2c2c2e;
-      --ink: #f5f5f7;
-      --ink-2: #d2d2d7;
-      --muted: #a1a1a6;
-      --faint: #86868b;
-      --line: #424245;
-      --line-soft: #2c2c2e;
-      --link: #2997ff;
-      --focus: #2997ff;
-      --nav-bg: rgba(0,0,0,.72);
-      --pop-bg: rgba(29,29,31,.94);
-      --scrim: rgba(0,0,0,.5);
-      --shadow-1: none;
-      --shadow-2: 0 14px 36px rgba(0,0,0,.6);
-      --shadow-pop: 0 28px 64px rgba(0,0,0,.7);
-    }
+    color-scheme: light;
+    --nav-h: 56px;
+    --bg: #f8f9fa;
+    --surface: #fff;
+    --ink: #212529;
+    --muted: #606971;
+    --link: #006edf;
+    --line: #e4e7ea;
+    --soft: #f1f3f5;
+    --shadow: 0 2px 4px rgba(0,0,0,.075);
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   }
   :root[data-theme="dark"] {
-    --bg: #000000;
-    --surface: #161617;
-    --surface-2: #1d1d1f;
-    --surface-3: #2c2c2e;
-    --ink: #f5f5f7;
-    --ink-2: #d2d2d7;
-    --muted: #a1a1a6;
-    --faint: #86868b;
-    --line: #424245;
-    --line-soft: #2c2c2e;
-    --link: #2997ff;
-    --focus: #2997ff;
-    --nav-bg: rgba(0,0,0,.72);
-    --pop-bg: rgba(29,29,31,.94);
-    --scrim: rgba(0,0,0,.5);
-    --shadow-1: none;
-    --shadow-2: 0 14px 36px rgba(0,0,0,.6);
-    --shadow-pop: 0 28px 64px rgba(0,0,0,.7);
+    color-scheme: dark;
+    --bg: #161a1e;
+    --surface: #22272d;
+    --ink: #f1f3f5;
+    --muted: #b6c0cb;
+    --link: #81bfff;
+    --line: #3b424b;
+    --soft: #313840;
   }
-
-  /* ============ Base ============ */
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 24px); }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: var(--font); font-size: 17px; line-height: 1.5; letter-spacing: -0.012em;
-    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
-  }
-  ::selection { background: rgba(0,113,227,.2); }
-  a { color: var(--link); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: 2px; }
-  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
-  button { font: inherit; letter-spacing: inherit; }
+  html { scroll-padding-top: calc(var(--nav-h) + 16px); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Lato, Arial, sans-serif; }
+  h1, h2, h3, ul, p { margin: 0; padding: 0; }
+  h1, h2, h3 { line-height: 1.2; }
+  h2 { font-size: 1rem; }
+  a, button { color: var(--link); text-decoration: none; }
+  button { border: 0; padding: 0; font: inherit; background: none; cursor: pointer; }
+  a:hover, .act:hover, .act[aria-expanded="true"] { text-decoration: underline; text-underline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+  svg { width: 1em; height: 1em; vertical-align: -.13em; flex: none; }
+  .wrap { width: min(1110px, 100% - 30px); margin: 0 auto; }
+  main { padding: 24px 0 40px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+  .card { background: var(--surface); box-shadow: var(--shadow); border-radius: 4px; }
 
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
-  .ext::after {
-    content: ""; display: inline-block; width: .62em; height: .62em; margin-left: .28em; vertical-align: .06em;
-    background: currentColor; opacity: .8;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.5 2h6.5v6.5M10 2 2 10' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.5 2h6.5v6.5M10 2 2 10' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-  }
+  /* Navigation */
+  .nav { position: sticky; top: 0; z-index: 10; background: var(--bg); box-shadow: var(--shadow); }
+  .nav .wrap { display: flex; align-items: center; min-height: var(--nav-h); gap: 12px; }
+  .brand { color: var(--ink); font-size: 1.25rem; font-weight: 700; margin-right: auto; }
+  .nav-links { display: flex; list-style: none; }
+  .nav-links a { display: block; padding: 8px 10px; color: var(--muted); }
+  .brand:hover, .nav-links a:hover, .nav-links a[aria-current] { color: var(--ink); text-decoration: none; }
+  .icon-btn { display: grid; place-items: center; width: 34px; height: 34px; color: var(--muted); border-radius: 4px; flex: none; }
+  .icon-btn:hover { background: var(--soft); color: var(--ink); }
+  .icon-btn svg { font-size: 18px; }
+  .menu-toggle, .sun, [data-theme="dark"] .moon { display: none; }
+  [data-theme="dark"] .sun { display: block; }
 
-  /* ============ Navigation ============ */
-  .nav {
-    position: sticky; top: 0; z-index: 40; height: var(--nav-h);
-    background: var(--nav-bg); border-bottom: 1px solid transparent;
-    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
-    transition: border-color .2s ease;
-  }
-  .nav.scrolled { border-bottom-color: var(--line-soft); }
-  .nav .wrap { height: 100%; display: flex; align-items: center; gap: 28px; }
-  .brand { color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: -0.016em; white-space: nowrap; }
-  .brand:hover { text-decoration: none; }
-  .nav-links { margin: 0 0 0 auto; padding: 0; list-style: none; display: flex; gap: 26px; }
-  .nav-links a { color: var(--ink-2); font-size: 13px; opacity: .82; transition: opacity .15s ease; white-space: nowrap; }
-  .nav-links a:hover { opacity: 1; text-decoration: none; }
-  .nav-links a.active { opacity: 1; color: var(--ink); font-weight: 500; }
-  .icon-btn {
-    flex: none; width: 32px; height: 32px; padding: 0; margin-right: -6px; cursor: pointer;
-    display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--ink-2);
-    transition: background-color .15s ease;
-  }
-  .icon-btn:hover { background: var(--surface-2); }
-  .icon-btn svg { width: 17px; height: 17px; }
-  .theme-toggle .sun { display: none; }
-  :root[data-theme="dark"] .theme-toggle .sun { display: block; }
-  :root[data-theme="dark"] .theme-toggle .moon { display: none; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
-    :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
-  }
-
-  /* ============ Hero ============ */
-  .hero { display: flex; gap: 36px; align-items: center; padding: 72px 0 8px; }
-  .avatar { flex: none; width: 128px; height: 128px; border-radius: 50%; overflow: hidden; background: var(--surface-2); position: relative; box-shadow: 0 0 0 1px var(--line-soft); }
-  .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; display: block; }
-  .avatar.noimg img { display: none; }
-  .hero-text { min-width: 0; }
-  h1 {
-    font-family: var(--font-display); font-weight: 600; font-size: 2.25rem; line-height: 1.1;
-    letter-spacing: -0.028em; margin: 0;
-  }
-  h1 .cn { font-family: var(--font); font-size: 1.05rem; font-weight: 400; letter-spacing: .02em; color: var(--faint); margin-left: 12px; }
-  .subtitle { margin: 10px 0 0; color: var(--muted); font-size: 1.06rem; line-height: 1.5; }
-  .subtitle a { color: var(--ink-2); }
-  .subtitle a:hover { color: var(--link); }
-
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  /* Profile */
+  .profile { padding: 48px; }
+  .intro { display: grid; grid-template-columns: 1fr 200px; gap: 30px; align-items: start; }
+  h1 { font-weight: 400; font-size: 2.5rem; }
+  .cn { margin-left: .65em; font-size: .56em; color: var(--muted); white-space: nowrap; }
+  .position { margin-top: 8px; }
+  .position svg { color: var(--link); margin-right: 4px; }
+  .lead { margin-top: 16px; text-wrap: pretty; }
+  .avatar { grid-area: 1 / 2; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 78% center; border: 1px solid var(--line); padding: 4px; border-radius: 4px; }
+  .contacts { margin-top: 28px; border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .contacts h2 { font-size: .95rem; line-height: 1.5; margin-bottom: 12px; }
+  h2 svg { margin-right: 5px; }
+  .chips { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
   .chip {
-    display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 15px 0 13px;
-    border-radius: 980px; background: var(--surface-2); color: var(--ink);
-    font-size: 14px; font-weight: 500; white-space: nowrap; transition: background-color .15s ease;
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; font-size: .9rem; line-height: 1.1;
+    color: var(--ink); border: 1px solid var(--line); border-radius: 999px; background: var(--bg);
+    box-shadow: 0 1px 1px rgba(0,0,0,.04); transition: background-color .15s, box-shadow .15s;
   }
-  .chip:hover { background: var(--surface-3); text-decoration: none; }
-  .chip svg { width: 15px; height: 15px; flex: none; color: var(--ink-2); }
+  .chip:hover { text-decoration: none; background: var(--surface); box-shadow: var(--shadow); }
+  .chip[href^="mailto:"] { font: .85rem/1.1 var(--mono); overflow-wrap: anywhere; }
+  .chip[href*="scholar.google"] svg { color: #4285f4; }
+  .chip[href*="orcid.org"] svg { color: #91b92b; }
 
-  /* ============ Sections ============ */
-  main { padding-bottom: 112px; }
-  section { margin-top: 80px; }
-  h2 {
-    font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; letter-spacing: -0.024em; line-height: 1.15;
-    margin: 0 0 20px;
-  }
-  .lead { margin: 0; max-width: 46em; color: var(--ink-2); font-size: 1.06rem; line-height: 1.62; }
-  .lead + .lead { margin-top: 14px; }
-  .lead strong { color: var(--ink); font-weight: 600; }
+  /* Education, experience and awards */
+  .background { display: grid; grid-template-columns: 1fr 1.18fr; gap: 36px; padding: 28px 32px; }
+  .background h2 { margin-bottom: 14px; }
+  .background ul { list-style: none; font-size: .875rem; }
+  .background li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
+  .when { flex: none; margin-left: auto; order: 1; font-style: italic; color: var(--muted); white-space: nowrap; }
+  .edu li + li { margin-top: 18px; }
+  .edu .title { font-size: 1rem; }
+  .edu .sub { flex-basis: 100%; order: 2; color: var(--muted); }
+  .edu svg { margin-right: 6px; color: var(--link); }
+  .awards li { position: relative; padding-left: 14px; }
+  .awards li + li { margin-top: 5px; }
+  .awards li::before { content: "•"; position: absolute; left: 0; color: var(--muted); }
+  .awards .what { flex: 1 1 210px; text-wrap: pretty; }
+  .awards .sub { white-space: nowrap; }
+  .awards .sub::before { content: ", "; }
 
-  .panel { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow-1); border: 1px solid var(--line-soft); }
-  .list { list-style: none; margin: 0; padding: 4px 24px; }
-  .list li { display: grid; grid-template-columns: 104px 1fr; gap: 20px; padding: 15px 0; }
-  .list li + li { border-top: 1px solid var(--line-soft); }
-  .list .when { color: var(--faint); font-size: 14px; padding-top: 2px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .list .what { color: var(--ink-2); font-size: 15.5px; line-height: 1.5; min-width: 0; }
-  .list .what strong { color: var(--ink); font-weight: 600; }
-  .list .what em { color: var(--ink); }
-  .list .sub { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; }
-
-  /* ============ Publications ============ */
-  .pubs { display: grid; gap: 16px; }
+  /* News, publications and talks */
+  .heading { padding: 16px 20px; border-bottom: 1px solid var(--line); }
+  .news-group { display: grid; grid-template-columns: 54px 1fr; margin: 0 20px; padding: 10px 0; }
+  .news-group + .news-group { border-top: 1px solid var(--line); }
+  .news-group h3 { font-size: 1rem; font-weight: 400; color: var(--muted); line-height: 1.5; }
+  .news-group ul { list-style: none; }
+  .news-group li { display: flex; gap: 12px; }
+  .news-group li + li { margin-top: 5px; }
   .pub {
-    position: relative; padding: 26px 28px 22px; border-radius: var(--radius);
-    background: var(--surface); border: 1px solid var(--line-soft); box-shadow: var(--shadow-1);
-    transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s cubic-bezier(.2,.8,.2,1);
+    display: grid; grid-template-columns: 21% minmax(0, 1fr); align-items: center; gap: 20px;
+    padding: 17px 20px; border-bottom: 1px solid var(--line); font-size: .9rem; text-wrap: pretty;
   }
-  .pub:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
-  .pub-venue { margin: 0 0 8px; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: -0.005em; }
-  .pub-venue .dot { margin: 0 6px; color: var(--line); }
-  .pub-title { margin: 0; font-family: var(--font-display); font-size: 1.24rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; }
-  .pub-title a { color: var(--ink); }
-  .pub-title a:hover { color: var(--link); text-decoration: none; }
-  .pub-authors { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
-  .pub-authors .me { color: var(--ink); font-weight: 600; }
-  .pub-authors sup { font-size: .7em; margin-left: 1px; }
-  .pub-tldr { margin: 12px 0 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; }
-  .pub-note { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .pub-title { font-size: 1.25rem; font-weight: 400; margin-bottom: 5px; }
+  .pub-title a { color: inherit; }
+  .pub-title a:hover { color: var(--link); }
+  .me { background: var(--soft); font-weight: bold; white-space: nowrap; }
+  .pub-authors sup { line-height: 0; }
+  .pub-venue { margin: 3px 0; font-style: italic; }
+  .badge {
+    display: inline-block; padding: 3px 8px; margin-left: 5px; border-radius: 999px;
+    color: white; background: #68737e; font: 700 .79rem/1.1 Lato, Arial, sans-serif;
+  }
+  .ccf { background: #1266be; }
+  .pub-tldr, .pub-note, .foot-note, .talk-sub { color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 3px; }
+  .actions .act::before, .talk-meta::before { content: "["; }
+  .actions .act::after, .talk-meta::after { content: "]"; }
+  .foot-note { padding: 12px 20px; font-size: .85rem; }
+  .talk { padding: 16px 20px; }
+  .talk-title { display: block; }
+  .talk-sub, .talk-meta { font-size: .9rem; }
+  .talk-meta { display: inline-block; }
 
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
-  .act {
-    display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 13px; cursor: pointer;
-    border: 0; border-radius: 980px; background: var(--surface-2); color: var(--ink);
-    font-size: 13px; font-weight: 500; white-space: nowrap; transition: background-color .15s ease, color .15s ease;
+
+  /* Paper figures open at reading size without leaving the page. */
+  .figure-link { cursor: zoom-in; }
+  .figure-link img { display: block; width: 100%; height: auto; border-radius: 3px; }
+  .figure-link:hover { outline: 2px solid var(--line); outline-offset: 2px; }
+  .viewer { width: min(1120px, 96vw); max-width: 96vw; border: none; border-radius: 6px; padding: 12px; background: #fff; color: #212529; }
+  .viewer::backdrop { background: rgba(0,0,0,.65); }
+  .viewer header { display: flex; align-items: center; gap: 1rem; justify-content: space-between; margin-bottom: 8px; }
+  .viewer .icon-btn { color: #343a40; font-size: 1.5rem; line-height: 1; }
+  .viewer .icon-btn:hover { background: #eee; }
+  .figure-scroll { overflow: auto; max-height: 70vh; overscroll-behavior: contain; }
+  .viewer img { display: block; width: 100%; min-width: 840px; }
+  html:has(.viewer[open]) { overflow: hidden; }
+  @media (max-width: 767px) {
+    .pub { grid-template-columns: 1fr; gap: 14px; }
+    .figure-link { width: min(100%, 380px); justify-self: center; }
+    .viewer { padding: 8px; }
+    .viewer header { font-size: .9rem; }
   }
-  .act:hover { background: var(--surface-3); text-decoration: none; }
-  .act svg { width: 13px; height: 13px; flex: none; }
-  .act[aria-expanded="true"] { background: var(--ink); color: var(--bg); }
-  .act.link { background: none; color: var(--link); padding: 0 6px; }
-  .act.link:hover { background: none; text-decoration: underline; text-underline-offset: 2px; }
-  .foot-note { margin: 14px 0 0 4px; color: var(--faint); font-size: 13px; }
 
   /* ============ Popover (abstract / BibTeX) ============ */
-  .scrim { position: fixed; inset: 0; z-index: 59; background: var(--scrim); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  .scrim { position: fixed; inset: 0; z-index: 59; background: rgba(0,0,0,.42); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
   .pop {
     position: fixed; z-index: 60; top: 0; left: 0; width: min(620px, calc(100vw - 32px));
     max-height: min(70vh, 560px); display: flex; flex-direction: column;
-    background: var(--pop-bg); color: var(--ink); border: 1px solid var(--line-soft); border-radius: 16px; box-shadow: var(--shadow-pop);
-    -webkit-backdrop-filter: saturate(180%) blur(24px); backdrop-filter: saturate(180%) blur(24px);
+    background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 30px rgba(0,0,0,.16);
     opacity: 0; transform: translateY(6px) scale(.985); pointer-events: none; visibility: hidden;
     transition: opacity .18s ease, transform .22s cubic-bezier(.2,.8,.2,1), visibility 0s linear .22s;
   }
@@ -288,67 +231,72 @@
   .pop-titles { flex: 1; min-width: 0; }
   .pop-kind { display: block; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
   .pop-title { display: block; margin-top: 3px; font-size: 15px; font-weight: 600; line-height: 1.35; letter-spacing: -0.016em; }
-  .pop-close { margin: -4px -4px 0 0; background: var(--surface-2); }
-  .pop-close:hover { background: var(--surface-3); }
+  .pop-close { margin: -4px -4px 0 0; background: var(--bg); }
+  .pop-close:hover { background: var(--soft); }
   .pop-close svg { width: 14px; height: 14px; }
   .pop-body { padding: 12px 22px 22px; overflow-y: auto; overscroll-behavior: contain; }
-  .pop-body p { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.62; }
+  .pop-body p { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.62; }
   .pop-body pre {
     margin: 0; padding: 14px 16px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
-    font-family: var(--mono); font-size: 12.5px; line-height: 1.6; letter-spacing: 0; color: var(--ink-2);
-    background: var(--surface-2); border-radius: 12px;
+    font-family: var(--mono); font-size: 12.5px; line-height: 1.6; letter-spacing: 0; color: var(--ink);
+    background: var(--bg); border-radius: 4px;
   }
   .pop-foot { display: flex; justify-content: flex-end; margin-top: 12px; }
   .pop-foot .act { min-width: 72px; justify-content: center; }
 
-  /* ============ Talk ============ */
-  .talk { display: flex; gap: 18px; align-items: flex-start; padding: 22px 24px; }
-  .talk-icon { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-2); color: var(--ink-2); }
-  .talk-icon svg { width: 19px; height: 19px; }
-  .talk-title { display: block; color: var(--ink); font-weight: 600; font-size: 15.5px; line-height: 1.45; }
-  .talk-sub { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; }
-  .talk-meta { display: block; margin-top: 8px; font-size: 14px; }
-
-  /* ============ Education ============ */
-  .edu li { grid-template-columns: 1fr auto; }
-  .edu .title { display: block; color: var(--ink); font-weight: 600; font-size: 15.5px; }
-  .edu .when { order: 2; text-align: right; }
-
-  /* ============ Reveal ============ */
-  @media (prefers-reduced-motion: no-preference) {
-    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
-    .js .reveal.in { opacity: 1; transform: none; }
+  @media (min-width: 992px) and (max-width: 1199px) { .wrap { max-width: 930px; } }
+  @media (max-width: 991px) {
+    .profile { padding: 32px; }
+    .intro { gap: 24px; grid-template-columns: 1fr 180px; }
+    .background { gap: 24px; padding: 24px; }
+    .nav .wrap { flex-wrap: wrap; gap: 0 8px; }
+    .nav-links { width: 100%; order: 1; flex-wrap: wrap; padding-bottom: 8px; }
+    .js .menu-toggle { display: grid; border: 1px solid var(--line); }
+    .js .nav-links { display: none; }
+    .js .nav-links.open { display: flex; }
+    .edu .when { flex-basis: 100%; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .pub, .pop { transition: none; }
-  }
-
-  /* ============ Responsive ============ */
-  @media (max-width: 760px) {
-    .nav-links { display: none; }
-    .icon-btn.theme-toggle { margin-left: auto; }
+  @media (max-width: 767px) {
+    main { padding-top: 16px; }
+    .brand { font-size: 1.1rem; }
+    .profile, .background { padding: 22px; }
+    .background { grid-template-columns: 1fr; }
+    .intro { display: block; }
+    .avatar { width: 104px; float: right; margin: 0 0 8px 12px; }
+    h1 { font-size: 2rem; }
+    .contacts { margin-top: 20px; padding: 12px; }
+    .chips { gap: 8px; }
+    .chip { min-height: 34px; }
+    .heading, .talk, .pub { padding: 16px; }
+    .news-group { display: block; margin: 0 16px; }
+    .news-group h3 { font-weight: bold; margin-bottom: 6px; }
+    .news-group li + li { margin-top: 10px; }
+    .actions { gap: 0 14px; }
+    .actions .act { padding: 6px 0; }
+    .pub-title { line-height: 1.3; }
+    .foot-note { padding: 12px 16px; }
   }
   @media (max-width: 640px) {
-    body { font-size: 16px; }
-    .wrap { padding: 0 16px; }
-    .hero { flex-direction: column; align-items: flex-start; gap: 20px; padding-top: 40px; }
-    .avatar { width: 104px; height: 104px; }
-    h1 { font-size: 1.9rem; }
-    h1 .cn { display: block; margin: 6px 0 0; }
-    section { margin-top: 60px; }
-    h2 { font-size: 1.5rem; }
-    .list { padding: 2px 18px; }
-    .list li { grid-template-columns: 1fr; gap: 2px; padding: 13px 0; }
-    .edu .when { order: 0; text-align: left; }
-    .pub { padding: 20px 18px 18px; }
-    .pub:hover { transform: none; }
-    .talk { padding: 18px; }
-    /* The popover becomes a bottom sheet */
-    .pop { top: auto !important; left: 0 !important; bottom: 0; width: 100%; max-height: 82vh; border-radius: 16px 16px 0 0; transform: translateY(24px); }
-    .pop.above { transform: translateY(24px); }
-    .pop.open { transform: none; }
+    .pop { top: auto !important; left: 0 !important; bottom: 0; width: 100%; max-height: 82vh; border-radius: 12px 12px 0 0; }
     .scrim.open { opacity: 1; pointer-events: auto; }
+    .pop-body { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+    .cn { display: block; margin: 4px 0 0; font-size: .65em; }
+    .position { clear: both; padding-top: 8px; }
+  }
+  @media (max-width: 480px) {
+    .wrap { width: calc(100% - 20px); }
+    .profile, .background { padding: 16px; }
+    .nav .wrap { gap: 0 4px; }
+    .brand { font-size: clamp(.92rem, 4.4vw, 1.1rem); }
+    h1 { font-size: clamp(1.3rem, 6.3vw, 1.8rem); }
+    .avatar { width: 22vw; margin-left: 6px; }
+    .chip { font-size: .85rem; padding: 6px 9px; }
+    .chip[href^="mailto:"] { font-size: .8rem; }
+    .awards .what { flex-basis: 0; }
+    .awards .when { font-size: .8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chip, .pop { transition: none; }
   }
 </style>
 </head>
@@ -356,36 +304,43 @@
 
 <nav class="nav" aria-label="Primary">
   <div class="wrap">
-    <a class="brand" href="#top">Zhaomeng Zhou</a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
+    <a class="brand" href="#top">Zhaomeng Zhou's Home Page</a>
+    <ul class="nav-links" id="navigation">
+      <li><a href="#about">Home</a></li>
+      <li><a href="#education-experience">Education</a></li>
+      <li><a href="#honors">Honors</a></li>
       <li><a href="#news">News</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#talks">Talks</a></li>
-      <li><a href="#honors">Honors</a></li>
-      <li><a href="#education-experience">Education</a></li>
     </ul>
     <button class="icon-btn theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button class="icon-btn menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
     </button>
   </div>
 </nav>
 
 <main class="wrap" id="top">
 
-  <!-- ================= Hero ================= -->
-  <header class="hero">
-    <div class="avatar">
-      <img src="avatar.jpg" alt="Zhaomeng Zhou" onerror="this.closest('.avatar').classList.add('noimg');" />
+  <header class="card profile" id="about">
+    <div class="intro">
+      <img class="avatar" src="avatar.jpg" alt="Zhaomeng Zhou" width="200" height="200" />
+      <div>
+        <h1>Zhaomeng Zhou<span class="cn" lang="zh-CN">周诏盟</span></h1>
+        <p class="position"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 0 8l12 6 10-5v8h2V8L12 2zM4 12v5l8 4 8-4v-5l-8 4z"/></svg> Ph.D. Student in Computer Science, University of Science and Technology of China (USTC)</p>
+        <p class="lead">I am advised by Prof. <a href="https://scholar.google.com/citations?user=83QxmA8AAAAJ" target="_blank" rel="noopener">Lan Zhang</a>. I received my B.Sc. in Computer Science from Lanzhou University in 2024.</p>
+        <p class="lead">My research centers on <strong>reliable intent realization for agents in the physical world</strong>: grounding large language models so they can turn high-level human intent into dependable, verifiable actions in real, physical environments.</p>
+      </div>
     </div>
-    <div class="hero-text">
-      <h1>Zhaomeng Zhou<span class="cn" lang="zh-CN">周诏盟</span></h1>
-      <p class="subtitle">Ph.D. Student at the University of Science and Technology of China, advised by Prof. <a href="https://scholar.google.com/citations?user=83QxmA8AAAAJ" target="_blank" rel="noopener">Lan Zhang</a></p>
+    <div class="contacts">
+      <h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="4" width="22" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="10" r="2.5"/><path d="M3.5 17a4.5 3.5 0 0 1 9 0zM14 9h6v2h-6zm0 4h5v2h-5z"/></svg> Social &amp; Contacts</h2>
       <div class="chips">
         <a class="chip" href="mailto:zhouzhm@mail.ustc.edu.cn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-          Email
+          zhouzhm@mail.ustc.edu.cn
         </a>
         <a class="chip" href="https://scholar.google.com/citations?user=4exYB0cAAAAJ" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
@@ -403,56 +358,103 @@
     </div>
   </header>
 
-  <!-- ================= About ================= -->
-  <section class="reveal" id="about">
-    <h2>About</h2>
-    <p class="lead">I am a Ph.D. student in Computer Science at the University of Science and Technology of China (USTC), advised by Prof. <a href="https://scholar.google.com/citations?user=83QxmA8AAAAJ" target="_blank" rel="noopener">Lan Zhang</a>. I received my B.Sc. in Computer Science from Lanzhou University in 2024.</p>
-    <p class="lead">My research centers on <strong>reliable intent realization for agents in the physical world</strong>: grounding large language models so they can turn high-level human intent into dependable, verifiable actions in real, physical environments.</p>
-  </section>
+  <div class="card background">
+    <section id="education-experience">
+      <h2>Education &amp; Experience</h2>
+      <ul class="edu">
+        <li>
+          <span class="when">Sept. 2024 – Present</span>
+          <span class="title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 0 8l12 6 10-5v8h2V8L12 2zM4 12v5l8 4 8-4v-5l-8 4z"/></svg> Ph.D. in Computer Science</span>
+          <span class="sub">University of Science and Technology of China (USTC), Hefei, China</span>
+          <span class="sub">Advisor: Prof. <a href="https://scholar.google.com/citations?user=83QxmA8AAAAJ" target="_blank" rel="noopener">Lan Zhang</a></span>
+        </li>
+        <li>
+          <span class="when">May 2022 – Nov. 2022</span>
+          <span class="title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6a2 2 0 0 1 2 2v2h4a2 2 0 0 1 2 2v4H1V9a2 2 0 0 1 2-2h4V5a2 2 0 0 1 2-2zm0 4h6V5H9zM1 15h9v2h4v-2h9v5a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z"/></svg> Developer, Wallfacer Series Projects</span>
+          <span class="sub">Huawei Open Source Internship, Remote / China</span>
+        </li>
+        <li>
+          <span class="when">Sept. 2020 – Jun. 2024</span>
+          <span class="title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 0 8l12 6 10-5v8h2V8L12 2zM4 12v5l8 4 8-4v-5l-8 4z"/></svg> B.Sc. in Computer Science</span>
+          <span class="sub">Lanzhou University, Lanzhou, China</span>
+          <span class="sub">Advisor: Prof. Xin Liu</span>
+        </li>
+      </ul>
+    </section>
 
-  <!-- ================= News ================= -->
-  <section class="reveal" id="news">
-    <h2>News</h2>
-    <div class="panel">
-      <ul class="list">
-        <li><span class="when">Nov. 2026</span><span class="what">Our paper <a href="https://www.faisys.net/2026/accepted-papers.html" target="_blank" rel="noopener"><em>TeamCache</em></a> is accepted to <strong>FAISys 2026</strong>.</span></li>
-        <li><span class="when">2026</span><span class="what">I am honored to receive the <strong>National Scholarship for Master's Students</strong>.</span></li>
-        <li><span class="when">Oct. 2026</span><span class="what">We received the <strong>Finalist Award</strong> in the <a href="https://openaiotlab.github.io/CUHK-X-Challenge/" target="_blank" rel="noopener">CUHK-X Multimodal Human Activity Challenge</a> at <strong>UbiComp 2026</strong>.</span></li>
-        <li><span class="when">Aug. 2026</span><span class="what">Our position paper <em>Prediction-in-the-Loop</em> is now online in <strong>SCIENTIA SINICA Informationis</strong>.</span></li>
-        <li><span class="when">Mar. 2026</span><span class="what">Two papers, <em>VIGIL</em> and <em>Re³</em>, are accepted to <strong>ACL 2026</strong>.</span></li>
-        <li><span class="when">Dec. 2025</span><span class="what">Our <strong>TopoSense</strong> benchmark is open-sourced and integrated into Microsoft's <a href="https://github.com/sys-intelligence/system-intelligence-benchmark/tree/main/benchmarks/toposense_bench" target="_blank" rel="noopener">System Intelligence Benchmark</a>.</span></li>
-        <li><span class="when">Nov. 2025</span><span class="what"><em>IoT-Brain</em> is accepted to <strong>ACM MobiCom 2026</strong>.</span></li>
+    <section id="honors">
+      <h2>Honors &amp; Awards</h2>
+      <ul class="awards">
+        <li><span class="when">2026</span><span class="what">National Scholarship for Master's Students, China</span></li>
+        <li><span class="when">2026</span><span class="what">Finalist Award, <a href="https://openaiotlab.github.io/CUHK-X-Challenge/" target="_blank" rel="noopener">CUHK-X Multimodal Human Activity Challenge</a><span class="sub">UbiComp 2026</span></span></li>
+        <li><span class="when">2026</span><span class="what">First-Class Academic Scholarship for Doctoral Students<span class="sub">USTC</span></span></li>
+        <li><span class="when">2025</span><span class="what">First-Class Academic Scholarship for Master's Students<span class="sub">USTC</span></span></li>
+        <li><span class="when">2024</span><span class="what">First-Class Academic Scholarship for Master's Students<span class="sub">USTC</span></span></li>
+        <li><span class="when">2023</span><span class="what">Finalist Award (top 2%), Mathematical Contest in Modeling 2023</span></li>
+        <li><span class="when">2021 – 2022</span><span class="what">"Future Star" (&times;2), Ministry of Education–Huawei Intelligent Base Program</span></li>
+        <li><span class="when">2021</span><span class="what">National Scholarship, China</span></li>
+        <li><span class="when">2020 – 2024</span><span class="what">Several Academic Scholarships<span class="sub">Lanzhou University</span></span></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="card" id="news">
+    <h2 class="heading"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="19" r="2.5"/><path d="M3 10a11 11 0 0 1 11 11h-3a8 8 0 0 0-8-8zm0-7a18 18 0 0 1 18 18h-3A15 15 0 0 0 3 6z"/></svg> News</h2>
+    <div class="news-group">
+      <h3>2026</h3>
+      <ul>
+        <li><span>Our paper <a href="https://www.faisys.net/2026/accepted-papers.html" target="_blank" rel="noopener"><em>TeamCache</em></a> is accepted to <strong>FAISys 2026</strong>.</span><span class="when">Nov.</span></li>
+        <li><span>I am honored to receive the <strong>National Scholarship for Master's Students</strong>.</span></li>
+        <li><span>We received the <strong>Finalist Award</strong> in the <a href="https://openaiotlab.github.io/CUHK-X-Challenge/" target="_blank" rel="noopener">CUHK-X Multimodal Human Activity Challenge</a> at <strong>UbiComp 2026</strong>.</span><span class="when">Oct.</span></li>
+        <li><span>Our position paper <em>Prediction-in-the-Loop</em> is now online in <strong>SCIENTIA SINICA Informationis</strong>.</span><span class="when">Aug.</span></li>
+        <li><span>Two papers, <em>VIGIL</em> and <em>Re³</em>, are accepted to <strong>ACL 2026</strong>.</span><span class="when">Mar.</span></li>
+      </ul>
+    </div>
+    <div class="news-group">
+      <h3>2025</h3>
+      <ul>
+        <li><span>Our <strong>TopoSense</strong> benchmark is open-sourced and integrated into Microsoft's <a href="https://github.com/sys-intelligence/system-intelligence-benchmark/tree/main/benchmarks/toposense_bench" target="_blank" rel="noopener">System Intelligence Benchmark</a>.</span><span class="when">Dec.</span></li>
+        <li><span><em>IoT-Brain</em> is accepted to <strong>ACM MobiCom 2026</strong>.</span><span class="when">Nov.</span></li>
       </ul>
     </div>
   </section>
 
-  <!-- ================= Publications ================= -->
-  <section class="reveal" id="publications">
-    <h2>Publications</h2>
+  <section class="card" id="publications">
+    <h2 class="heading"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="m12 1 3.4 7 7.6 1.1-5.5 5.4 1.3 7.6-6.8-3.6-6.8 3.6 1.3-7.6L1 9.1 8.6 8z"/></svg> Publications</h2>
     <div class="pubs">
 
       <article class="pub">
-        <p class="pub-venue">The 2nd Frontier AI Systems Workshop (FAISys) 2026<span class="dot">&middot;</span>Regular Paper</p>
-        <h3 class="pub-title"><a href="https://www.faisys.net/2026/accepted-papers.html" target="_blank" rel="noopener">TeamCache: Topology-Adaptive Prefix Caching for Concurrent Agent Team Serving</a></h3>
-        <p class="pub-authors">Mu Yuan, Jinke Song, Yunrun Yang, Xinyan Wang, Liekang Zeng, Chenhao Wu, Junyang Wang, <span class="me">Zhaomeng Zhou</span>, Lan Zhang, Yunhao Liu, Guoliang Xing</p>
-        <p class="pub-tldr">Topology-adaptive prefix caching for serving concurrent agent teams.</p>
-        <div class="actions">
-          <a class="act link ext" href="https://www.faisys.net/2026/accepted-papers.html" target="_blank" rel="noopener">Acceptance</a>
+        <a class="figure-link" href="figures/teamcache.png" aria-label="Enlarge TeamCache control plane and prefix pool">
+          <img src="figures/teamcache.png" alt="TeamCache control plane and prefix pool" width="1081" height="606" loading="lazy" />
+        </a>
+        <div>
+          <h3 class="pub-title"><a href="https://www.faisys.net/2026/accepted-papers.html" target="_blank" rel="noopener">TeamCache: Topology-Adaptive Prefix Caching for Concurrent Agent Team Serving</a></h3>
+          <p class="pub-authors">Mu Yuan, Jinke Song, Yunrun Yang, Xinyan Wang, Liekang Zeng, Chenhao Wu, Junyang Wang, <span class="me">Zhaomeng Zhou</span>, Lan Zhang, Yunhao Liu, Guoliang Xing</p>
+          <p class="pub-venue">The 2nd Frontier AI Systems Workshop (FAISys) 2026 <span class="badge">Regular Paper</span></p>
+          <p class="pub-tldr">Topology-adaptive prefix caching for serving concurrent agent teams.</p>
+          <div class="actions">
+            <a class="act link ext" href="https://www.faisys.net/2026/accepted-papers.html" target="_blank" rel="noopener">Acceptance</a>
+          </div>
         </div>
       </article>
 
       <article class="pub">
-        <p class="pub-venue">ACM MobiCom 2026<span class="dot">&middot;</span>CCF-A</p>
-        <h3 class="pub-title"><a href="https://dl.acm.org/doi/10.1145/3795866.3796695" target="_blank" rel="noopener">IoT-Brain: Grounding LLMs for Semantic-Spatial Sensor Scheduling</a></h3>
-        <p class="pub-authors"><span class="me">Zhaomeng Zhou</span>, Lan Zhang, Junyang Wang, Mu Yuan, Junda Lin, Jinke Song</p>
-        <p class="pub-tldr">A verify-before-commit spatial trajectory graph that grounds LLMs in deciding what to sense and when across large-scale sensor networks.</p>
-        <p class="pub-note">Also at the ACM ANAI Workshop @ MobiCom 2025. The TopoSense benchmark is part of Microsoft's <a href="https://github.com/sys-intelligence/system-intelligence-benchmark/tree/main/benchmarks/toposense_bench" target="_blank" rel="noopener">System Intelligence Benchmark</a>.</p>
-        <div class="actions">
-          <button class="act" type="button" data-pop="abstract">Abstract</button>
-          <button class="act" type="button" data-pop="bibtex">BibTeX</button>
-          <a class="act link ext" href="https://dl.acm.org/doi/10.1145/3795866.3796695" target="_blank" rel="noopener">ACM DL</a>
-          <a class="act link ext" href="https://arxiv.org/pdf/2604.08033" target="_blank" rel="noopener">PDF</a>
-          <a class="act link ext" href="https://huggingface.co/datasets/IoT-Brain/TopoSense-Bench" target="_blank" rel="noopener">Dataset</a>
+        <a class="figure-link" href="figures/iot.png" aria-label="Enlarge IoT-Brain sensor scheduling workflow">
+          <img src="figures/iot.png" alt="IoT-Brain sensor scheduling workflow" width="1080" height="508" loading="lazy" />
+        </a>
+        <div>
+          <h3 class="pub-title"><a href="https://dl.acm.org/doi/10.1145/3795866.3796695" target="_blank" rel="noopener">IoT-Brain: Grounding LLMs for Semantic-Spatial Sensor Scheduling</a></h3>
+          <p class="pub-authors"><span class="me">Zhaomeng Zhou</span>, Lan Zhang, Junyang Wang, Mu Yuan, Junda Lin, Jinke Song</p>
+          <p class="pub-venue">ACM MobiCom 2026 <span class="badge ccf">CCF-A</span></p>
+          <p class="pub-tldr">A verify-before-commit spatial trajectory graph that grounds LLMs in deciding what to sense and when across large-scale sensor networks.</p>
+          <p class="pub-note">Also at the ACM ANAI Workshop @ MobiCom 2025. The TopoSense benchmark is part of Microsoft's <a href="https://github.com/sys-intelligence/system-intelligence-benchmark/tree/main/benchmarks/toposense_bench" target="_blank" rel="noopener">System Intelligence Benchmark</a>.</p>
+          <div class="actions">
+            <button class="act" type="button" data-pop="abstract">Abstract</button>
+            <button class="act" type="button" data-pop="bibtex">BibTeX</button>
+            <a class="act link ext" href="https://dl.acm.org/doi/10.1145/3795866.3796695" target="_blank" rel="noopener">ACM DL</a>
+            <a class="act link ext" href="https://arxiv.org/pdf/2604.08033" target="_blank" rel="noopener">PDF</a>
+            <a class="act link ext" href="https://huggingface.co/datasets/IoT-Brain/TopoSense-Bench" target="_blank" rel="noopener">Dataset</a>
+          </div>
         </div>
         <template data-kind="abstract"><p>Intelligent systems powered by large-scale sensor networks are shifting from predefined monitoring to intent-driven operation, revealing a critical Semantic-to-Physical Mapping Gap. While large language models (LLMs) excel at semantic understanding, existing perception-centric pipelines operate retrospectively, overlooking the fundamental decision of what to sense and when. We formalize this proactive decision as Semantic-Spatial Sensor Scheduling (S3) and demonstrate that direct LLM planning is unreliable due to inherent gaps in representation, reasoning, and optimization. To bridge these gaps, we introduce the Spatial Trajectory Graph (STG), a neuro-symbolic paradigm governed by a verify-before-commit discipline that transforms open-ended planning into a verifiable graph optimization problem. Based on STG, we implement IoT-Brain, a concrete system embodiment, and construct TopoSense-Bench, a campus-scale benchmark with 5,250 natural-language queries across 2,510 cameras. Evaluations show that IoT-Brain boosts task success rate by 37.6% over the strongest search-intensive methods while running nearly 2 times faster and using 6.6 times fewer prompt tokens. In real-world deployment, it approaches the reliability upper bound while reducing 4.1 times network bandwidth, providing a foundational framework for LLMs to interact with the physical world with unprecedented reliability and efficiency.</p></template>
         <template data-kind="bibtex"><pre>@misc{zhou2026iotbraingroundingllmssemanticspatial,
@@ -468,16 +470,21 @@
       </article>
 
       <article class="pub">
-        <p class="pub-venue">ACL 2026 Main Conference<span class="dot">&middot;</span>CCF-A</p>
-        <h3 class="pub-title"><a href="https://aclanthology.org/2026.acl-long.443/" target="_blank" rel="noopener">VIGIL: Defending LLM Agents Against Tool-Stream Injection via Verify-Before-Commit</a></h3>
-        <p class="pub-authors">Junda Lin<sup>*</sup>, <span class="me">Zhaomeng Zhou</span><sup>*</sup>, Zhi Zheng, Shuochen Liu, Tong Xu, Yong Chen, Enhong Chen</p>
-        <p class="pub-tldr">A verify-before-commit protocol that defends LLM agents against tool-stream injection while preserving reasoning flexibility.</p>
-        <div class="actions">
-          <button class="act" type="button" data-pop="abstract">Abstract</button>
-          <button class="act" type="button" data-pop="bibtex">BibTeX</button>
-          <a class="act link ext" href="https://aclanthology.org/2026.acl-long.443/" target="_blank" rel="noopener">ACL Anthology</a>
-          <a class="act link ext" href="https://arxiv.org/abs/2601.05755" target="_blank" rel="noopener">arXiv</a>
-          <a class="act link ext" href="https://github.com/Touring-686/vigil" target="_blank" rel="noopener">Code</a>
+        <a class="figure-link" href="figures/vigil.png" aria-label="Enlarge VIGIL verification architecture">
+          <img src="figures/vigil.png" alt="VIGIL verification architecture" width="1080" height="589" loading="lazy" />
+        </a>
+        <div>
+          <h3 class="pub-title"><a href="https://aclanthology.org/2026.acl-long.443/" target="_blank" rel="noopener">VIGIL: Defending LLM Agents Against Tool-Stream Injection via Verify-Before-Commit</a></h3>
+          <p class="pub-authors">Junda Lin<sup>*</sup>, <span class="me">Zhaomeng Zhou</span><sup>*</sup>, Zhi Zheng, Shuochen Liu, Tong Xu, Yong Chen, Enhong Chen</p>
+          <p class="pub-venue">ACL 2026 Main Conference <span class="badge ccf">CCF-A</span></p>
+          <p class="pub-tldr">A verify-before-commit protocol that defends LLM agents against tool-stream injection while preserving reasoning flexibility.</p>
+          <div class="actions">
+            <button class="act" type="button" data-pop="abstract">Abstract</button>
+            <button class="act" type="button" data-pop="bibtex">BibTeX</button>
+            <a class="act link ext" href="https://aclanthology.org/2026.acl-long.443/" target="_blank" rel="noopener">ACL Anthology</a>
+            <a class="act link ext" href="https://arxiv.org/abs/2601.05755" target="_blank" rel="noopener">arXiv</a>
+            <a class="act link ext" href="https://github.com/Touring-686/vigil" target="_blank" rel="noopener">Code</a>
+          </div>
         </div>
         <template data-kind="abstract"><p>LLM agents operating in open environments face escalating risks from indirect prompt injection, particularly within the tool stream where manipulated metadata and runtime feedback hijack execution flow. Existing defenses encounter a critical dilemma as advanced models prioritize injected rules due to strict alignment while static protection mechanisms sever the feedback loop required for adaptive reasoning. To reconcile this conflict, we propose VIGIL, a framework that shifts the paradigm from restrictive isolation to a verify-before-commit protocol. By facilitating speculative hypothesis generation and enforcing safety through intent-grounded verification, VIGIL preserves reasoning flexibility while ensuring robust control. We further introduce SIREN, a benchmark comprising 959 tool stream injection cases designed to simulate pervasive threats characterized by dynamic dependencies. Extensive experiments demonstrate that VIGIL outperforms state-of-the-art dynamic defenses by reducing the attack success rate by over 22% while more than doubling the utility under attack compared to static baselines, thereby achieving an optimal balance between security and utility.</p></template>
         <template data-kind="bibtex"><pre>@inproceedings{lin-etal-2026-vigil,
@@ -506,15 +513,20 @@
       </article>
 
       <article class="pub">
-        <p class="pub-venue">ACL 2026 Main Conference<span class="dot">&middot;</span>CCF-A</p>
-        <h3 class="pub-title"><a href="https://aclanthology.org/2026.acl-long.1180/" target="_blank" rel="noopener">Re³: Relevance &amp; Recency Retrieval for Mitigating Temporal Hallucination</a></h3>
-        <p class="pub-authors">Jiawei Cao, Jie Ouyang, Mingyue Cheng, <span class="me">Zhaomeng Zhou</span>, Chunli Liu, Yupeng Li, Zirui Liu, Shijin Wang</p>
-        <p class="pub-tldr">Balancing relevance and recency for temporal information retrieval to curb temporal hallucination.</p>
-        <div class="actions">
-          <button class="act" type="button" data-pop="abstract">Abstract</button>
-          <button class="act" type="button" data-pop="bibtex">BibTeX</button>
-          <a class="act link ext" href="https://aclanthology.org/2026.acl-long.1180/" target="_blank" rel="noopener">ACL Anthology</a>
-          <a class="act link ext" href="https://aclanthology.org/2026.acl-long.1180.pdf" target="_blank" rel="noopener">PDF</a>
+        <a class="figure-link" href="figures/re3.png" aria-label="Enlarge Re³ relevance and recency retrieval workflow">
+          <img src="figures/re3.png" alt="Re³ relevance and recency retrieval workflow" width="1080" height="471" loading="lazy" />
+        </a>
+        <div>
+          <h3 class="pub-title"><a href="https://aclanthology.org/2026.acl-long.1180/" target="_blank" rel="noopener">Re³: Relevance &amp; Recency Retrieval for Mitigating Temporal Hallucination</a></h3>
+          <p class="pub-authors">Jiawei Cao, Jie Ouyang, Mingyue Cheng, <span class="me">Zhaomeng Zhou</span>, Chunli Liu, Yupeng Li, Zirui Liu, Shijin Wang</p>
+          <p class="pub-venue">ACL 2026 Main Conference <span class="badge ccf">CCF-A</span></p>
+          <p class="pub-tldr">Balancing relevance and recency for temporal information retrieval to curb temporal hallucination.</p>
+          <div class="actions">
+            <button class="act" type="button" data-pop="abstract">Abstract</button>
+            <button class="act" type="button" data-pop="bibtex">BibTeX</button>
+            <a class="act link ext" href="https://aclanthology.org/2026.acl-long.1180/" target="_blank" rel="noopener">ACL Anthology</a>
+            <a class="act link ext" href="https://aclanthology.org/2026.acl-long.1180.pdf" target="_blank" rel="noopener">PDF</a>
+          </div>
         </div>
         <template data-kind="abstract"><p>Retrieval-Augmented Generation (RAG) is a mainstream approach to mitigating hallucinations in Large Language Models (LLMs), yet in dynamic real-world scenarios, such as weather forecasting or evolving news events, existing retrievers suffer from both temporal-semantic misalignment and outdated-document interference. To address this, we propose Relevance Recency Retrieval (Re³), a novel framework that mitigates temporal hallucinations via two core components: a Time-Aware Dual Relevance Encoder that embeds heterogeneous temporal signals into the semantic space to ensure retrieval fidelity, and a Conflict-Aware Recency Filter that performs listwise arbitration to identify and suppress obsolete factual versions. To rigorously evaluate this setting, we introduce Re² Bench, a large-scale benchmark comprising over 1.3 million instances designed to assess system robustness in realistic environments where temporal constraints and conflicting factual versions coexist. Experiments on three public benchmarks and Re² Bench demonstrate that Re³ consistently outperforms the strongest baselines by an average of 9.7% in generation accuracy, with gains of up to 25.2% on challenging dynamic tasks, while demonstrating robustness across diverse RAG settings.</p></template>
         <template data-kind="bibtex"><pre>@inproceedings{cao-etal-2026-re3,
@@ -544,15 +556,20 @@
       </article>
 
       <article class="pub">
-        <p class="pub-venue">SCIENTIA SINICA Informationis 2026<span class="dot">&middot;</span>Position Paper</p>
-        <h3 class="pub-title"><a href="https://www.sciengine.com/SSI/doi/10.1360/SSI-2026-0130" target="_blank" rel="noopener">Prediction-in-the-Loop: a decision-making paradigm endowing agents with foresight</a></h3>
-        <p class="pub-authors">Yunhao Liu<sup>*</sup>, Mu Yuan<sup>*</sup>, Lan Zhang, <span class="me">Zhaomeng Zhou</span>, Li Liu</p>
-        <p class="pub-tldr">A foresight-oriented decision-making paradigm that brings action-conditioned counterfactual prediction into the agent decision loop.</p>
-        <div class="actions">
-          <button class="act" type="button" data-pop="abstract">Abstract</button>
-          <button class="act" type="button" data-pop="bibtex">BibTeX</button>
-          <a class="act link ext" href="https://www.sciengine.com/SSI/doi/10.1360/SSI-2026-0130" target="_blank" rel="noopener">Paper</a>
-          <a class="act link ext" href="https://doi.org/10.1360/SSI-2026-0130" target="_blank" rel="noopener">DOI</a>
+        <a class="figure-link" href="figures/pitl.png" aria-label="Enlarge Prediction-in-the-Loop decision framework">
+          <img src="figures/pitl.png" alt="Prediction-in-the-Loop decision framework" width="1081" height="673" loading="lazy" />
+        </a>
+        <div>
+          <h3 class="pub-title"><a href="https://www.sciengine.com/SSI/doi/10.1360/SSI-2026-0130" target="_blank" rel="noopener">Prediction-in-the-Loop: a decision-making paradigm endowing agents with foresight</a></h3>
+          <p class="pub-authors">Yunhao Liu<sup>*</sup>, Mu Yuan<sup>*</sup>, Lan Zhang, <span class="me">Zhaomeng Zhou</span>, Li Liu</p>
+          <p class="pub-venue">SCIENTIA SINICA Informationis 2026 <span class="badge">Position Paper</span></p>
+          <p class="pub-tldr">A foresight-oriented decision-making paradigm that brings action-conditioned counterfactual prediction into the agent decision loop.</p>
+          <div class="actions">
+            <button class="act" type="button" data-pop="abstract">Abstract</button>
+            <button class="act" type="button" data-pop="bibtex">BibTeX</button>
+            <a class="act link ext" href="https://www.sciengine.com/SSI/doi/10.1360/SSI-2026-0130" target="_blank" rel="noopener">Paper</a>
+            <a class="act link ext" href="https://doi.org/10.1360/SSI-2026-0130" target="_blank" rel="noopener">DOI</a>
+          </div>
         </div>
         <template data-kind="abstract"><p>Agent systems have achieved substantial progress in perception, planning, and execution. From Sensing-in-the-Loop (SITL) to Human-in-the-Loop (HITL), existing decision paradigms have successively opened up the perception channel and the instruction channel of agents, enabling agents to respond to the physical world and follow human instructions. In long-horizon, irreversible, and implicitly constrained multi-step decisions, human instructions cannot fully specify all the rules and constraints in advance; an agent that merely samples passively within the given instruction space is highly prone to falling into short-horizon traps that only satisfy immediate needs and to triggering latent long-term risks. The underlying structural gap is that the agent lacks a mechanism to actively construct and compare multiple candidate futures before acting. To address the issue, we introduce Prediction-in-the-Loop (PITL), a foresight-oriented decision-making paradigm for the agent decision loop, which brings action-conditioned counterfactual prediction into the loop as a first-class component—the third in-loop constituent after perception and human feedback—advancing the agent from “deciding based on the present” to “deciding based on the prediction”. We propose the Future-Belief MDP framework, formalizing the prediction–decision coupling in the agent decision loop as a Markov decision process over a future trajectory belief space, and prove core properties including degeneration conditions, the calibration error–decision regret correlation, and existence conditions for the value of foresight. Centered around three progressive scientific questions—how to predict, evaluate, and utilize the prediction—we systematically articulate the challenges that the PITL paradigm faces and use the Future-Belief MDP as a unified yardstick to position related techniques as partial PITL realizations. On the system and empirical front, we develop and open-source a multi-model collaborative PITL prototype (ForesightLM) together with the Foresight Decision Benchmark; experimental results show that, relative to Chain-of-Thought and Tree-of-Thoughts, PITL yields consistent improvements on foresight-critical decisions across model families and decision domains, and offers more cost-efficient operating points on the cost–quality trade-off. Our study seeks to advance autonomous agents from passive instruction-following to a decision style endowed with foresight, providing a unified conceptual framework and reference for research on intelligent decision systems.</p></template>
         <template data-kind="bibtex"><pre>@article{LIU_2026,
@@ -575,72 +592,23 @@
     <p class="foot-note">* Equal contribution.</p>
   </section>
 
-  <!-- ================= Talks ================= -->
-  <section class="reveal" id="talks">
-    <h2>Talks</h2>
-    <div class="panel talk">
-      <span class="talk-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0"/><path d="M12 17v4.5"/></svg>
-      </span>
-      <div>
-        <span class="talk-title" lang="zh-CN">中国科学技术大学第七届工程类研究生学术论坛暨"德创·精尖创新"博士生学术论坛</span>
-        <span class="talk-sub">USTC Graduate Engineering Academic Forum and Doctoral Academic Forum</span>
-        <a class="talk-meta ext" href="https://gradschool.ustc.edu.cn/article/3488" target="_blank" rel="noopener">Details</a>
-      </div>
+  <section class="card" id="talks">
+    <h2 class="heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0"/><path d="M12 17v4.5"/></svg> Talks</h2>
+    <div class="talk">
+      <span class="talk-title" lang="zh-CN">中国科学技术大学第七届工程类研究生学术论坛暨"德创·精尖创新"博士生学术论坛</span>
+      <span class="talk-sub">USTC Graduate Engineering Academic Forum and Doctoral Academic Forum</span>
+      <a class="talk-meta ext" href="https://gradschool.ustc.edu.cn/article/3488" target="_blank" rel="noopener">Details</a>
     </div>
   </section>
-
-  <!-- ================= Honors ================= -->
-  <section class="reveal" id="honors">
-    <h2>Honors &amp; Awards</h2>
-    <div class="panel">
-      <ul class="list">
-        <li><span class="when">2026</span><span class="what">National Scholarship for Master's Students, China</span></li>
-        <li><span class="when">2026</span><span class="what">Finalist Award, <a href="https://openaiotlab.github.io/CUHK-X-Challenge/" target="_blank" rel="noopener">CUHK-X Multimodal Human Activity Challenge</a><span class="sub">UbiComp 2026</span></span></li>
-        <li><span class="when">2026</span><span class="what">First-Class Academic Scholarship for Doctoral Students<span class="sub">USTC</span></span></li>
-        <li><span class="when">2025</span><span class="what">First-Class Academic Scholarship for Master's Students<span class="sub">USTC</span></span></li>
-        <li><span class="when">2024</span><span class="what">First-Class Academic Scholarship for Master's Students<span class="sub">USTC</span></span></li>
-        <li><span class="when">2023</span><span class="what">Finalist Award (top 2%), Mathematical Contest in Modeling 2023</span></li>
-        <li><span class="when">2021 – 2022</span><span class="what">"Future Star" (&times;2), Ministry of Education–Huawei Intelligent Base Program</span></li>
-        <li><span class="when">2021</span><span class="what">National Scholarship, China</span></li>
-        <li><span class="when">2020 – 2024</span><span class="what">Several Academic Scholarships<span class="sub">Lanzhou University</span></span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ================= Education & Experience ================= -->
-  <section class="reveal" id="education-experience">
-    <h2>Education &amp; Experience</h2>
-    <div class="panel">
-      <ul class="list edu">
-        <li>
-          <span class="when">Sept. 2024 – Present</span>
-          <span class="what">
-            <span class="title">Ph.D. in Computer Science</span>
-            <span class="sub">University of Science and Technology of China (USTC), Hefei, China</span>
-            <span class="sub">Advisor: Prof. <a href="https://scholar.google.com/citations?user=83QxmA8AAAAJ" target="_blank" rel="noopener">Lan Zhang</a></span>
-          </span>
-        </li>
-        <li>
-          <span class="when">May 2022 – Nov. 2022</span>
-          <span class="what">
-            <span class="title">Developer, Wallfacer Series Projects</span>
-            <span class="sub">Huawei Open Source Internship, Remote / China</span>
-          </span>
-        </li>
-        <li>
-          <span class="when">Sept. 2020 – Jun. 2024</span>
-          <span class="what">
-            <span class="title">B.Sc. in Computer Science</span>
-            <span class="sub">Lanzhou University, Lanzhou, China</span>
-            <span class="sub">Advisor: Prof. Xin Liu</span>
-          </span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
 </main>
+
+<dialog class="viewer" aria-labelledby="figure-title">
+  <header>
+    <strong id="figure-title"></strong>
+    <button class="icon-btn" type="button" aria-label="Close figure">&times;</button>
+  </header>
+  <div class="figure-scroll" tabindex="0"><img alt="" /></div>
+</dialog>
 
 <!-- Shared popover for abstracts and BibTeX -->
 <div class="scrim" aria-hidden="true"></div>
@@ -664,17 +632,47 @@
     /* Theme toggle */
     document.querySelector(".theme-toggle").addEventListener("click", function () {
       var t = root.getAttribute("data-theme");
-      if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       var next = t === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       try { localStorage.setItem("theme", next); } catch (e) {}
     });
 
-    /* Nav hairline once scrolled */
-    var nav = document.querySelector(".nav");
-    function onScroll() { nav.classList.toggle("scrolled", window.scrollY > 4); }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    var menu = document.querySelector(".nav-links");
+    var toggle = document.querySelector(".menu-toggle");
+    function setMenu(isOpen) {
+      menu.classList.toggle("open", isOpen);
+      toggle.setAttribute("aria-expanded", String(isOpen));
+    }
+    toggle.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
+    document.addEventListener("click", function (e) {
+      if (!toggle.contains(e.target)) setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("open")) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+
+    var viewer = document.querySelector(".viewer");
+    if (viewer.showModal) {
+      document.querySelectorAll(".figure-link").forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          close(false);
+          var img = viewer.querySelector("img");
+          img.src = link.href;
+          img.alt = link.querySelector("img").alt;
+          viewer.querySelector("strong").textContent = link.closest(".pub").querySelector(".pub-title").textContent;
+          viewer.showModal();
+          viewer.querySelector(".figure-scroll").scrollTo(0, 0);
+        });
+      });
+      viewer.addEventListener("click", function (e) {
+        if (e.target === viewer || e.target.closest("button")) viewer.close();
+      });
+    }
 
     /* ---------- Popover ---------- */
     var pop = document.querySelector(".pop");
@@ -691,6 +689,7 @@
 
     function place() {
       if (!current) return;
+      scrim.classList.toggle("open", sheetQuery.matches);
       if (sheetQuery.matches) { pop.style.maxHeight = ""; return; }
       var card = current.closest(".pub").getBoundingClientRect();
       var btn = current.getBoundingClientRect();
@@ -742,7 +741,6 @@
       current = btn; pinned = pin;
       btn.setAttribute("aria-expanded", pin ? "true" : "false");
       pop.classList.add("open");
-      if (sheetQuery.matches) scrim.classList.add("open");
       place();
       if (pin) pop.focus({ preventScroll: true });
     }
@@ -790,28 +788,28 @@
     window.addEventListener("resize", place);
     window.addEventListener("scroll", function () { if (current) window.requestAnimationFrame(place); }, { passive: true });
 
-    /* ---------- Reveal and scroll spy ---------- */
-    var sections = Array.prototype.slice.call(document.querySelectorAll("main section[id]"));
-    if (!("IntersectionObserver" in window)) {
-      sections.forEach(function (s) { s.classList.add("in"); });
-      return;
+    /* Follow the current section. Education and honors share a row on desktop. */
+    var links = Array.from(menu.querySelectorAll("a"));
+    function markSection() {
+      var active = links[0];
+      var lastTop = -Infinity;
+      links.forEach(function (link) {
+        var top = document.querySelector(link.hash).getBoundingClientRect().top;
+        if (top <= 95 && (top > lastTop || link.hash === location.hash)) {
+          active = link;
+          lastTop = top;
+        }
+      });
+      if (window.innerHeight + window.scrollY >= root.scrollHeight - 2) active = links[links.length - 1];
+      links.forEach(function (link) {
+        if (link === active && !link.hasAttribute("aria-current")) link.setAttribute("aria-current", "location");
+        if (link !== active) link.removeAttribute("aria-current");
+      });
     }
-    var revealer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("in"); revealer.unobserve(e.target); }
-      });
-    }, { rootMargin: "0px 0px -6% 0px" });
-    sections.forEach(function (s) { revealer.observe(s); });
-
-    var links = {};
-    document.querySelectorAll(".nav-links a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        Object.keys(links).forEach(function (k) { links[k].classList.toggle("active", k === e.target.id); });
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    sections.forEach(function (s) { spy.observe(s); });
+    ["scroll", "resize", "hashchange", "load"].forEach(function (name) {
+      window.addEventListener(name, markSection, { passive: true });
+    });
+    markSection();
   })();
 </script>
 </body>

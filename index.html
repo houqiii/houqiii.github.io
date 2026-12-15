@@ -19,13 +19,17 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'; this.onload=null" />
 
 <script>
   /* Apply the stored theme before first paint to avoid a flash. */
   (function () {
     var root = document.documentElement;
     root.classList.add("js");
+    if (new URLSearchParams(location.search).get("view") === "publications") {
+      root.classList.add("all-publications");
+      document.title = "All Publications – Zhaomeng Zhou";
+    }
     try {
       var t = localStorage.getItem("theme");
       if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -175,6 +179,15 @@
     width: 5px; height: 5px; border-radius: 50%; background: var(--link);
   }
   .news-group li + li { margin-top: 10px; }
+  .pub-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  .pub-heading h1 { font-size: 1.25rem; font-weight: 700; }
+  .pub-heading a { font-size: .95rem; font-weight: 700; white-space: nowrap; }
+  /* The homepage shows the first five papers in the shared list. */
+  .js:not(.all-publications) .pubs > .pub:nth-of-type(n+6),
+  :root:not(.js) .pub-selection a,
+  .all-publications main > :not(#publications),
+  .all-publications .pub-selection,
+  :root:not(.all-publications) .pub-archive { display: none; }
   .pub {
     display: grid; grid-template-columns: 21% minmax(0, 1fr); align-items: center; gap: 20px;
     padding: 17px 20px; border-bottom: 1px solid var(--line); font-size: .9rem; text-wrap: pretty;
@@ -292,6 +305,8 @@
     .position { clear: both; padding-top: 8px; }
   }
   @media (max-width: 480px) {
+    .pub-heading { column-gap: 8px; }
+    .pub-heading a { font-size: .875rem; }
     .wrap { width: calc(100% - 20px); }
     .profile, .background { padding: 16px; }
     .nav .wrap { gap: 0 4px; }
@@ -302,6 +317,10 @@
     .chip[href^="mailto:"] { font-size: .8rem; }
     .awards .what { flex-basis: 0; }
     .awards .when { font-size: .8rem; }
+  }
+  @media (max-width: 359px) {
+    .pub-heading { padding-inline: 12px; }
+    .pub-heading h2 { font-size: .9rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     .chip, .pop { transition: none; }
@@ -415,7 +434,7 @@
         <li><span>Our paper <a href="https://www.faisys.net/2026/accepted-papers.html" target="_blank" rel="noopener"><em>TeamCache</em></a> is accepted to <strong>FAISys 2026</strong>.</span><span class="when">Nov.</span></li>
         <li><span>I am honored to receive the <strong>National Scholarship for Master's Students</strong>.</span></li>
         <li><span>We received the <strong>Finalist Award</strong> in the <a href="https://openaiotlab.github.io/CUHK-X-Challenge/" target="_blank" rel="noopener">CUHK-X Multimodal Human Activity Challenge</a> at <strong>UbiComp 2026</strong>.</span><span class="when">Oct.</span></li>
-        <li><span>Our position paper <em>Prediction-in-the-Loop</em> is now online in <strong>SCIENTIA SINICA Informationis</strong>.</span><span class="when">Aug.</span></li>
+        <li><span><em>Prediction-in-the-Loop</em> is now online in <strong>SCIENTIA SINICA Informationis</strong>.</span><span class="when">Aug.</span></li>
         <li><span>Two papers, <em>VIGIL</em> and <em>Re³</em>, are accepted to <strong>ACL 2026</strong>.</span><span class="when">Mar.</span></li>
       </ul>
     </div>
@@ -429,7 +448,14 @@
   </section>
 
   <section class="card" id="publications">
-    <h2 class="heading"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="m12 1 3.4 7 7.6 1.1-5.5 5.4 1.3 7.6-6.8-3.6-6.8 3.6 1.3-7.6L1 9.1 8.6 8z"/></svg> Publications</h2>
+    <div class="heading pub-heading pub-selection">
+      <h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="m12 1 3.4 7 7.6 1.1-5.5 5.4 1.3 7.6-6.8-3.6-6.8 3.6 1.3-7.6L1 9.1 8.6 8z"/></svg> Selected Publications</h2>
+      <a href="?view=publications" aria-label="View all publications">(View all &raquo;)</a>
+    </div>
+    <div class="heading pub-heading pub-archive">
+      <h1>All Publications</h1>
+      <a href="./#publications">&laquo; Back to home</a>
+    </div>
     <div class="pubs">
 
       <article class="pub">
@@ -571,7 +597,7 @@
         <div>
           <h3 class="pub-title"><a href="https://www.sciengine.com/SSI/doi/10.1360/SSI-2026-0130" target="_blank" rel="noopener">Prediction-in-the-Loop: a decision-making paradigm endowing agents with foresight</a></h3>
           <p class="pub-authors">Yunhao Liu<sup>*</sup>, Mu Yuan<sup>*</sup>, Lan Zhang, <span class="me">Zhaomeng Zhou</span>, Li Liu</p>
-          <p class="pub-venue">SCIENTIA SINICA Informationis 2026 <span class="badge">Position Paper</span></p>
+          <p class="pub-venue">SCIENTIA SINICA Informationis 2026 <a class="badge ccf" href="https://www.ccf.org.cn/ccftjgjxskwml/" target="_blank" rel="noopener" title="CCF 2025 journal list · T1">CCF-T1</a></p>
           <p class="pub-tldr">A foresight-oriented decision-making paradigm that brings action-conditioned counterfactual prediction into the agent decision loop.</p>
           <div class="actions">
             <button class="act" type="button" data-pop="abstract">Abstract</button>
@@ -810,8 +836,17 @@
     window.addEventListener("resize", place);
     window.addEventListener("scroll", function () { if (current) window.requestAnimationFrame(place); }, { passive: true });
 
-    /* Follow the current section. Education and honors share a row on desktop. */
     var links = Array.from(menu.querySelectorAll("a"));
+    if (root.classList.contains("all-publications")) {
+      document.querySelector(".brand").href = "./";
+      links.forEach(function (link) {
+        if (link.hash === "#publications") link.setAttribute("aria-current", "page");
+        else link.href = "./" + link.hash;
+      });
+      return;
+    }
+
+    /* Follow the current section. Education and honors share a row on desktop. */
     function markSection() {
       var active = links[0];
       var lastTop = -Infinity;

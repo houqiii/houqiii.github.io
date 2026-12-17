@@ -182,8 +182,8 @@
   .pub-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
   .pub-heading h1 { font-size: 1.25rem; font-weight: 700; }
   .pub-heading a { font-size: .95rem; font-weight: 700; white-space: nowrap; }
-  /* The homepage shows the first five papers in the shared list. */
-  .js:not(.all-publications) .pubs > .pub:nth-of-type(n+6),
+  /* Select homepage papers independently of the full publication list. */
+  .js:not(.all-publications) .pubs > .pub:not([data-selected]),
   :root:not(.js) .pub-selection a,
   .all-publications main > :not(#publications),
   .all-publications .pub-selection,
@@ -459,7 +459,7 @@
     </div>
     <div class="pubs">
 
-      <article class="pub">
+      <article class="pub" data-selected>
         <a class="figure-link" href="figures/bet.png" aria-label="Enlarge BET reward structure for reasoning and abstention">
           <img src="figures/bet.png" alt="BET reward structure for reasoning and abstention" width="1120" height="878" loading="lazy" />
         </a>
@@ -485,7 +485,7 @@
 }</pre></template>
       </article>
 
-      <article class="pub">
+      <article class="pub" data-selected>
         <a class="figure-link" href="figures/mascope.png" aria-label="Enlarge MAScope expert environment and benchmark">
           <img src="figures/mascope.png" alt="MAScope expert environment and benchmark" width="1120" height="705" loading="lazy" />
         </a>
@@ -526,7 +526,7 @@
         </div>
       </article>
 
-      <article class="pub">
+      <article class="pub" data-selected>
         <a class="figure-link" href="figures/iot.png" aria-label="Enlarge IoT-Brain sensor scheduling workflow">
           <img src="figures/iot.png" alt="IoT-Brain sensor scheduling workflow" width="1080" height="508" loading="lazy" />
         </a>
@@ -557,7 +557,7 @@
 }</pre></template>
       </article>
 
-      <article class="pub">
+      <article class="pub" data-selected>
         <a class="figure-link" href="figures/vigil.png" aria-label="Enlarge VIGIL verification architecture">
           <img src="figures/vigil.png" alt="VIGIL verification architecture" width="1080" height="589" loading="lazy" />
         </a>
@@ -643,7 +643,7 @@
 }</pre></template>
       </article>
 
-      <article class="pub">
+      <article class="pub" data-selected>
         <a class="figure-link" href="figures/pitl.png" aria-label="Enlarge Prediction-in-the-Loop decision framework">
           <img src="figures/pitl.png" alt="Prediction-in-the-Loop decision framework" width="1081" height="673" loading="lazy" />
         </a>

@@ -431,6 +431,7 @@
     <div class="news-group">
       <h3>2026</h3>
       <ul>
+        <li><span>Two papers, <a href="https://openreview.net/forum?id=5wBwtkMpII" target="_blank" rel="noopener"><em>Nice Fold or Hero Call</em></a> and <a href="https://openreview.net/forum?id=qmu7nQctdZ" target="_blank" rel="noopener"><em>MAScope</em></a>, have been accepted to <strong>ICLR 2027</strong>.</span><span class="when">Dec.</span></li>
         <li><span>Our paper <a href="https://www.faisys.net/2026/accepted-papers.html" target="_blank" rel="noopener"><em>TeamCache</em></a> is accepted to <strong>FAISys 2026</strong>.</span><span class="when">Nov.</span></li>
         <li><span>I am honored to receive the <strong>National Scholarship for Master's Students</strong>.</span></li>
         <li><span>We received the <strong>Finalist Award</strong> in the <a href="https://openaiotlab.github.io/CUHK-X-Challenge/" target="_blank" rel="noopener">CUHK-X Multimodal Human Activity Challenge</a> at <strong>UbiComp 2026</strong>.</span><span class="when">Oct.</span></li>
@@ -457,6 +458,58 @@
       <a href="./#publications">&laquo; Back to home</a>
     </div>
     <div class="pubs">
+
+      <article class="pub">
+        <a class="figure-link" href="figures/bet.png" aria-label="Enlarge BET reward structure for reasoning and abstention">
+          <img src="figures/bet.png" alt="BET reward structure for reasoning and abstention" width="1120" height="878" loading="lazy" />
+        </a>
+        <div>
+          <h3 class="pub-title"><a href="https://openreview.net/forum?id=5wBwtkMpII" target="_blank" rel="noopener">Nice Fold or Hero Call: Learning Budget-Efficient Thinking under Policy-Dependent Solvability</a></h3>
+          <p class="pub-authors"><span class="me">Zhaomeng Zhou</span>, Lan Zhang, Junyang Wang, Mu Yuan, Songlin Liu, Tingzhao Li, Yiqing Hu, Yumeng Zhao</p>
+          <p class="pub-venue">ICLR 2027 <span class="badge ccf">CCF-A</span></p>
+          <p class="pub-tldr">BET learns when to answer briefly, reason longer, or abstain, reducing reasoning tokens by 54% across seven benchmarks.</p>
+          <div class="actions">
+            <button class="act" type="button" data-pop="abstract">Abstract</button>
+            <button class="act" type="button" data-pop="bibtex">BibTeX</button>
+            <a class="act link ext" href="https://openreview.net/forum?id=5wBwtkMpII" target="_blank" rel="noopener">OpenReview</a>
+            <a class="act link ext" href="https://openreview.net/pdf?id=5wBwtkMpII" target="_blank" rel="noopener">PDF</a>
+          </div>
+        </div>
+        <template data-kind="abstract"><p>Large reasoning models (LRMs) improve problem solving through extended reasoning, but often misallocate test-time compute. Existing efficiency methods reduce cost by compressing reasoning traces or conditioning budget on perceived difficulty, yet read the resulting pass rate as a difficulty score, leaving the zero-return regime unmodeled. As a result, they overspend on queries beyond the model's capability while compressing hard-but-solvable ones that need deeper reasoning. In this work, we formulate adaptive reasoning as a computational investment under uncertainty, where budget follows the expected return of reasoning rather than perceived difficulty. To instantiate this principle, we propose Budget-Efficient Thinking (BET), a two-stage framework that combines behavioral cold-start with GRPO under an investment-cost-aware reward. By aligning solve-or-fold decisions with rollout-derived solvability, BET learns three behaviors: (1) short solve, answering easy queries concisely; (2) nice fold, abstaining early when continued reasoning has near-zero expected return; and (3) hero call, preserving sufficient compute for hard-but-solvable queries. Across seven benchmarks and three base models, BET reduces reasoning tokens by 54% while improving up to 3.2% accuracy, and transfers zero-shot to scientific QA and logical reasoning with comparable efficiency gains.</p></template>
+        <template data-kind="bibtex"><pre>@inproceedings{zhou2027bet,
+  title     = {Nice Fold or Hero Call: Learning Budget-Efficient Thinking under Policy-Dependent Solvability},
+  author    = {Zhaomeng Zhou and Lan Zhang and Junyang Wang and Mu Yuan and Songlin Liu and Tingzhao Li and Yiqing Hu and Yumeng Zhao},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=5wBwtkMpII}
+}</pre></template>
+      </article>
+
+      <article class="pub">
+        <a class="figure-link" href="figures/mascope.png" aria-label="Enlarge MAScope expert environment and benchmark">
+          <img src="figures/mascope.png" alt="MAScope expert environment and benchmark" width="1120" height="705" loading="lazy" />
+        </a>
+        <div>
+          <h3 class="pub-title"><a href="https://openreview.net/forum?id=qmu7nQctdZ" target="_blank" rel="noopener">MAScope: Diagnosing Collaboration Loss in Multi-Agent Systems</a></h3>
+          <p class="pub-authors"><span class="me">Zhaomeng Zhou</span>, Lan Zhang, Mu Yuan, Junyang Wang, Yumeng Zhao, Pearl Song, Songlin Liu, Yan Zheng, Yiqing Hu</p>
+          <p class="pub-venue">ICLR 2027 <span class="badge ccf">CCF-A</span></p>
+          <p class="pub-tldr">MAScope traces each expert’s contribution across 2,766 tasks to identify where multi-agent teams lose information or fail to coordinate.</p>
+          <div class="actions">
+            <button class="act" type="button" data-pop="abstract">Abstract</button>
+            <button class="act" type="button" data-pop="bibtex">BibTeX</button>
+            <a class="act link ext" href="https://openreview.net/forum?id=qmu7nQctdZ" target="_blank" rel="noopener">OpenReview</a>
+            <a class="act link ext" href="https://openreview.net/pdf?id=qmu7nQctdZ" target="_blank" rel="noopener">PDF</a>
+          </div>
+        </div>
+        <template data-kind="abstract"><p>Multi-agent systems assemble agents with different expertise, yet performance depends on how that expertise is organized, not on how much of it is present. Existing benchmarks only evaluate a method's outcome or a prescribed team's process, and cannot tell what a method's own collaboration contributes. We introduce MAScope, an environment of 51 expert agents holding private knowledge from Stack Exchange and 2,766 collaborative tasks with verifiable evidence and work dependencies. MAScope follows each required contribution from the agent that produces it into the final answer, splitting collaboration into four measurable capabilities: expert selection, task orchestration, information transfer, and result integration. Comprehensive experiments on twelve representative methods show that having the required experts does not deliver the task. Once work turns interdependent, success drops by 48%, over 3× that of a no-collaboration single agent. Trajectory analysis attributes this loss to three gaps: (1) planning rigidity in task orchestration, (2) semantic compression in information transfer, and (3) adjudicative aggregation in result integration. Even exhaustive collaboration and added memory recover little of it, since neither changes how a method organizes the work. MAScope gives a common basis for measuring and improving multi-agent collaboration.</p></template>
+        <template data-kind="bibtex"><pre>@inproceedings{zhou2027mascope,
+  title     = {{MAScope}: Diagnosing Collaboration Loss in Multi-Agent Systems},
+  author    = {Zhaomeng Zhou and Lan Zhang and Mu Yuan and Junyang Wang and Yumeng Zhao and Pearl Song and Songlin Liu and Yan Zheng and Yiqing Hu},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=qmu7nQctdZ}
+}</pre></template>
+      </article>
 
       <article class="pub">
         <a class="figure-link" href="figures/teamcache.png" aria-label="Enlarge TeamCache control plane and prefix pool">
